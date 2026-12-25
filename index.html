@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>致远方的好朋友 · 圣诞来信</title>
+  <meta name="description" content="圣诞节快乐~ 一封跨越山海的圣诞手写信，轻触红色 π 火漆拆开长夜的冬日祝福。" />
+  <meta property="og:title" content="圣诞节快乐 · 来自远方挚友的一封信" />
+  <meta property="og:description" content="愿你的未来如 π 一般无限圆满。轻触红色火漆，拆开长夜寄来的圣诞祝福。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23123126'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8cb78'%3E%CF%80%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-stage="closed">
+  <!-- Microscopic SVG ink-bleed filter so pen ink gently absorbs into real cotton paper fibers -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="inkIntoPaper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.65" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Deep Pine Winter Night Desk Backdrop with Warm Focal Spotlight on the Letter -->
+  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div class="bg-bokeh" aria-hidden="true">
+    <span class="bokeh b1"></span>
+    <span class="bokeh b2"></span>
+    <span class="bokeh b3"></span>
+    <span class="bokeh b4"></span>
+  </div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top-right Subtle Music Control -->
+  <button type="button" class="music-btn" id="musicBtn" aria-label="背景音乐开关" title="背景音乐">
+    <span class="music-disc">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <span class="music-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <!-- Unified Desk Stage: Center-Hero Envelope/Letter + Refined Right-Side Supporting Silver Quill -->
+  <main class="desk-stage">
+    <!-- PRIMARY FOCAL ZONE: 3D Tilted Royal Emerald Envelope -> Slides Down -> True 3D Folded Letter Unfolds -->
+    <section class="hero-letter-zone">
+      <!-- 1) 3D Tilted Royal Emerald Envelope with Chaotic Micro-Grained Red π Wax Seal -->
+      <div class="envelope-holder" id="envelopeHolder">
+        <div class="envelope-btn" id="envelopeBtn" role="button" tabindex="0" aria-label="轻触红色 π 火漆拆开圣诞来信">
+          <div class="envelope-desk-shadow"></div>
+          <div class="envelope-card">
+            <div class="env-paper-grain" aria-hidden="true"></div>
+            <div class="env-gold-trim" aria-hidden="true"></div>
+
+            <!-- Inner folded cream sheet rising briefly inside envelope pocket -->
+            <div class="env-inner-sheet" aria-hidden="true"></div>
+
+            <!-- Folded back envelope panels -->
+            <div class="env-panel-left"></div>
+            <div class="env-panel-right"></div>
+            <div class="env-panel-bottom"></div>
+
+            <!-- Top-right Watercolor Tree Stamp & Gold Circular Postmark -->
+            <div class="env-stamp">
+              <img src="assets/watercolor-tree.png" alt="" class="stamp-art" />
+              <span class="stamp-year">DEC 25</span>
+            </div>
+            <div class="env-postmark" aria-hidden="true">
+              <svg viewBox="0 0 92 92" width="76" height="76">
+                <circle cx="46" cy="46" r="38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <circle cx="46" cy="46" r="29" fill="none" stroke="currentColor" stroke-width="1"/>
+                <text x="46" y="34" text-anchor="middle" font-size="8.2" letter-spacing="1.6" fill="currentColor">AIR MAIL</text>
+                <line x1="20" y1="46" x2="72" y2="46" stroke="currentColor" stroke-width="0.9"/>
+                <text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.4" fill="currentColor">2026·12·25</text>
+                <text x="46" y="68" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor">PAR AVION</text>
+              </svg>
+            </div>
+
+            <!-- Top V-Flap -->
+            <div class="env-flap">
+              <div class="env-flap-face"></div>
+              <div class="env-flap-gold-v"></div>
+            </div>
+
+            <!-- Authentic Chaotic Micro-Grained Red Beeswax π Seal -->
+            <div class="wax-seal-wrap" aria-hidden="true">
+              <img class="wax-seal-img" src="assets/wax-seal-pi.png" alt="手工红蜡 π 火漆印章" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Envelope Meta Caption (placed cleanly at bottom for easy reading) -->
+      <div class="bottom-envelope-meta" id="bottomEnvelopeMeta">
+        <span class="meta-en">SPECIAL CHRISTMAS DELIVERY</span>
+        <span class="meta-zh">致远方的好朋友</span>
+        <p class="open-hint">
+          <span class="hint-dot"></span>
+          轻触红色 <span class="hint-pi">π</span> 火漆，拆开来自远方的圣诞信
+          <span class="hint-dot"></span>
+        </p>
+      </div>
+
+      <!-- 2) TRUE PHYSICAL 3D FOLDING LETTER RIG -->
+      <div class="letter-stage-wrap" id="letterStageWrap" aria-hidden="true">
+        <div class="letter-3d-rig">
+          <!-- True Two-Halves Hinged Folded Sheet (extracts half-height & CLOSED, then unfolds 180deg along center crease!) -->
+          <div class="letter-fold-rig" id="letterFoldRig">
+            <!-- LOWER HALF (stationary bottom page; physically hidden behind the closed folded top half until it swings open) -->
+            <div class="fold-half fold-bottom">
+              <div class="sheet-clip sheet-clip-bottom" id="foldBottomSlot"></div>
+              <div class="bottom-cast-shadow" aria-hidden="true"></div>
+            </div>
+
+            <!-- UPPER HALF (hinged at center crease! Starts folded DOWN at -178deg covering the bottom half!) -->
+            <div class="fold-half fold-top" id="foldTop">
+              <!-- OUTER FOLDED COVER (visible while folded half-height sliding out of the envelope — NO inner text spoiled!) -->
+              <div class="fold-face fold-outer-cover">
+                <div class="paper-grain" aria-hidden="true"></div>
+                <div class="cover-gold-border" aria-hidden="true"></div>
+                <div class="cover-emblem">
+                  <span class="cover-star">✦</span>
+                  <span class="cover-title">MERRY CHRISTMAS</span>
+                  <span class="cover-sub">2026 · 12 · 25</span>
+                </div>
+              </div>
+
+              <!-- INNER TOP HALF (flips upright into view as the folded sheet opens flat!) -->
+              <div class="fold-face fold-inner-top">
+                <div class="sheet-clip sheet-clip-top" id="foldTopSlot"></div>
+                <div class="top-fold-shading" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FINAL SEAMLESS UNIFIED LETTER CARD (shown once fully unfolded so zero subpixel crease seam) -->
+          <article class="letter-card-final" id="letterCardFinal">
+            <div class="letter-sheet-template" id="letterSheetMaster">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="letter-gold-border" aria-hidden="true"></div>
+              <div class="paper-fold-crease" aria-hidden="true"></div>
+              <div class="paper-lighting-sheen" aria-hidden="true"></div>
+
+              <div class="letter-content">
+                <header class="letter-header">
+                  <span class="header-airmail">PAR AVION · CHRISTMAS 2026</span>
+                  <span class="header-star" aria-hidden="true">✦</span>
+                  <span class="header-postmark">DEC 25</span>
+                </header>
+
+                <!-- Version 5 Watercolor Tree: Top-Right -->
+                <img class="wc-art wc-tree-tr" src="assets/watercolor-tree.png" alt="手绘水彩圣诞树" />
+
+                <!-- Handwritten Body -->
+                <div class="letter-body">
+                  <p class="line-greeting">圣诞节快乐~</p>
+
+                  <p class="line-wish">
+                    希望<span class="red-correction" aria-label="红笔划掉明年，上方写着每年"><span class="word-new" aria-hidden="true">每年</span><span class="word-old">明年<svg class="red-strike-svg" viewBox="0 0 68 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 20.5 C 20 16.5, 46 12.2, 65 9.2" stroke="#b92622" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M7 24.2 C 25 20.2, 48 16.4, 63 13.8" stroke="#b92622" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.88"/></svg></span></span>的圣诞节，哪怕我们隔着山海，你依然是我的好朋友，隔着屏幕也要一起过圣诞。
+                  </p>
+
+                  <p class="line-chat">
+                    最近降温厉害，记得注意保暖、照顾好自己。至于我这边嘛，已经连着下了一个月的雨，衣服晾三天都摸着发潮。
+                  </p>
+                </div>
+
+                <!-- Footer: Version 5 Watercolor Red Apple Bottom-Left + Heiti「你的挚友」& Gold Foil「长夜」 -->
+                <footer class="letter-footer">
+                  <div class="wc-apple-wrap">
+                    <img class="wc-art wc-apple-bl" src="assets/watercolor-apple.png" alt="手绘水彩平安果" />
+                  </div>
+
+                  <div class="signature-block">
+                    <div class="sig-line">
+                      <span class="sig-heiti">你的挚友</span>
+                      <span class="sig-gold-name">长夜</span>
+                    </div>
+                    <div class="sig-date">2026.12.25</div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SUPPORTING CO-STAR: Authentic Silver-Filigree White Goose Quill Pen
+           Anchored gracefully beside the letter (smaller, warmly shaded so the letter is ALWAYS the #1 focal hero!)
+           - Closed: silver nib gently overlaps right corner of the 3D envelope
+           - Opened: pure rigid-body pivot around top-right feather tip, swinging nib rightward out of the way -->
+      <aside class="quill-companion-wrap" id="quillCompanionWrap" aria-hidden="true">
+        <div class="quill-pivot" id="quillPivot">
+          <div class="quill-desk-shadow"></div>
+          <img class="quill-real-img" src="assets/quill-silver-white.png" alt="欧式银雕纯白鹅毛蘸水笔" />
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Minimal Post-Open Replay Action -->
+  <div class="bottom-actions" id="bottomActions" aria-hidden="true">
+    <button type="button" class="action-pill" id="recloseBtn">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      合上信封
+    </button>
+  </div>
+
+  <!-- Background Music: We Wish You a Merry Christmas (Kevin MacLeod, CC BY 4.0) -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" preload="auto" playsinline></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>致敬爱的表哥 · 圣诞来信</title>
+  <meta name="description" content="圣诞节快乐！隔着山海给表哥寄来一封圣诞感谢信，轻触红色 π 火漆拆开晚辈黄晨祥的冬日问候。" />
+  <meta property="og:title" content="致敬爱的表哥 · 圣诞来信" />
+  <meta property="og:description" content="圣诞节快乐！隔着山海送上一份晚辈的节日问候与真挚谢意。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23123126'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8cb78'%3E%CF%80%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-stage="closed" class="formal-letter letter-cousin">
+  <!-- Microscopic SVG ink-bleed filter so pen ink gently absorbs into real cotton paper fibers -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="inkIntoPaper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.65" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div class="bg-bokeh" aria-hidden="true">
+    <span class="bokeh b1"></span>
+    <span class="bokeh b2"></span>
+    <span class="bokeh b3"></span>
+    <span class="bokeh b4"></span>
+  </div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <button type="button" class="music-btn" id="musicBtn" aria-label="背景音乐开关" title="背景音乐">
+    <span class="music-disc">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <span class="music-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <main class="desk-stage">
+    <section class="hero-letter-zone">
+      <!-- 1) 3D Tilted Royal Emerald Air Mail Envelope -->
+      <div class="envelope-holder" id="envelopeHolder">
+        <div class="envelope-btn" id="envelopeBtn" role="button" tabindex="0" aria-label="轻触红色 π 火漆拆开圣诞来信">
+          <div class="envelope-desk-shadow"></div>
+          <div class="envelope-card">
+            <div class="env-paper-grain" aria-hidden="true"></div>
+            <div class="env-gold-trim" aria-hidden="true"></div>
+            <div class="env-inner-sheet" aria-hidden="true"></div>
+
+            <div class="env-panel-left"></div>
+            <div class="env-panel-right"></div>
+            <div class="env-panel-bottom"></div>
+
+            <!-- Air Mail Stamp & Postmark (matches faraway cousin context) -->
+            <div class="env-stamp">
+              <img src="assets/watercolor-tree.png" alt="" class="stamp-art" />
+              <span class="stamp-year">DEC 25</span>
+            </div>
+            <div class="env-postmark" aria-hidden="true">
+              <svg viewBox="0 0 92 92" width="76" height="76">
+                <circle cx="46" cy="46" r="38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <circle cx="46" cy="46" r="29" fill="none" stroke="currentColor" stroke-width="1"/>
+                <text x="46" y="34" text-anchor="middle" font-size="8.2" letter-spacing="1.6" fill="currentColor">AIR MAIL</text>
+                <line x1="20" y1="46" x2="72" y2="46" stroke="currentColor" stroke-width="0.9"/>
+                <text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.4" fill="currentColor">2026·12·25</text>
+                <text x="46" y="68" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor">PAR AVION</text>
+              </svg>
+            </div>
+
+            <div class="env-flap">
+              <div class="env-flap-face"></div>
+              <div class="env-flap-gold-v"></div>
+            </div>
+
+            <div class="wax-seal-wrap" aria-hidden="true">
+              <img class="wax-seal-img" src="assets/wax-seal-pi.png" alt="手工红蜡 π 火漆印章" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-envelope-meta" id="bottomEnvelopeMeta">
+        <span class="meta-en">SPECIAL CHRISTMAS DELIVERY</span>
+        <span class="meta-zh">致敬爱的表哥</span>
+        <p class="open-hint">
+          <span class="hint-dot"></span>
+          轻触红色 <span class="hint-pi">π</span> 火漆，拆开晚辈的圣诞来信
+          <span class="hint-dot"></span>
+        </p>
+      </div>
+
+      <!-- 2) TRUE PHYSICAL 3D FOLDING LETTER RIG -->
+      <div class="letter-stage-wrap" id="letterStageWrap" aria-hidden="true">
+        <div class="letter-3d-rig">
+          <div class="letter-fold-rig" id="letterFoldRig">
+            <div class="fold-half fold-bottom">
+              <div class="sheet-clip sheet-clip-bottom" id="foldBottomSlot"></div>
+              <div class="bottom-cast-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="fold-half fold-top" id="foldTop">
+              <div class="fold-face fold-outer-cover">
+                <div class="paper-grain" aria-hidden="true"></div>
+                <div class="cover-gold-border" aria-hidden="true"></div>
+                <div class="cover-emblem">
+                  <span class="cover-star">✦</span>
+                  <span class="cover-title">MERRY CHRISTMAS</span>
+                  <span class="cover-sub">2026 · 12 · 25</span>
+                </div>
+              </div>
+
+              <div class="fold-face fold-inner-top">
+                <div class="sheet-clip sheet-clip-top" id="foldTopSlot"></div>
+                <div class="top-fold-shading" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <article class="letter-card-final" id="letterCardFinal">
+            <div class="letter-sheet-template" id="letterSheetMaster">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="letter-gold-border" aria-hidden="true"></div>
+              <div class="paper-fold-crease" aria-hidden="true"></div>
+              <div class="paper-lighting-sheen" aria-hidden="true"></div>
+
+              <div class="letter-content">
+                <header class="letter-header">
+                  <span class="header-airmail">PAR AVION · CHRISTMAS 2026</span>
+                  <span class="header-star" aria-hidden="true">✦</span>
+                  <span class="header-postmark">DEC 25</span>
+                </header>
+
+                <img class="wc-art wc-tree-tr" src="assets/watercolor-tree.png" alt="手绘水彩圣诞树" />
+
+                <div class="letter-body">
+                  <p class="line-greeting">圣诞节快乐！</p>
+
+                  <p class="line-formal">
+                    表哥，好久不见。圣诞节到了，隔着山海给您写封短信，一来送声节日问候，二来也一直想认真道声谢。一直记着您平日里对我的诸多帮衬，尤其是当初送我的那把通往外面世界的钥匙，帮我第一次推开窗，看到了更广阔的天地。
+                  </p>
+
+                  <p class="line-formal">
+                    想起从前同桌吃饭闲聊的时光，总觉得格外亲切。寒冬已至，望您在外工作之余多注意身体、天冷添衣，愿您往后岁岁顺遂、万事胜意。
+                  </p>
+                </div>
+
+                <footer class="letter-footer">
+                  <div class="wc-apple-wrap">
+                    <img class="wc-art wc-apple-bl" src="assets/watercolor-apple.png" alt="手绘水彩平安果" />
+                  </div>
+
+                  <div class="signature-block">
+                    <div class="sig-line sig-line-formal">
+                      <span class="sig-heiti">晚辈</span>
+                      <span class="sig-gold-name">黄晨祥</span>
+                      <span class="sig-heiti sig-suffix">敬上</span>
+                    </div>
+                    <div class="sig-date">2026.12.25</div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="quill-companion-wrap" id="quillCompanionWrap" aria-hidden="true">
+        <div class="quill-pivot" id="quillPivot">
+          <div class="quill-desk-shadow"></div>
+          <img class="quill-real-img" src="assets/quill-silver-white.png" alt="欧式银雕纯白鹅毛蘸水笔" />
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="bottom-actions" id="bottomActions" aria-hidden="true">
+    <button type="button" class="action-pill" id="recloseBtn">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      合上信封
+    </button>
+  </div>
+
+  <audio id="bgmAudio" src="assets/bgm.mp3" preload="auto" playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
